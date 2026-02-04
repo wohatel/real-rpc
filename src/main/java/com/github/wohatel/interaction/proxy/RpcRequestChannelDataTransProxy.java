@@ -1,6 +1,5 @@
 package com.github.wohatel.interaction.proxy;
 
-import com.github.wohatel.exception.RpcExceptionHandler;
 import com.github.wohatel.interaction.base.RpcMsg;
 import com.github.wohatel.interaction.base.RpcRequest;
 import com.github.wohatel.interaction.common.RpcReactionWaiter;
@@ -41,10 +40,7 @@ public class RpcRequestChannelDataTransProxy {
                 // Delegate the request handling to the provided handler with a reaction waiter
                 rpcSimpleRequestMsgHandler.onReceiveRequest(request, waiter);
             } catch (Throwable e) {
-                // 统一异常处理：如果 handler 中抛出异常，自动发送错误响应
-                RpcRequest request = rpcMsg.getPayload(RpcRequest.class);
-                RpcReactionWaiter waiter = new RpcReactionWaiter(ctx);
-                RpcExceptionHandler.handleException(request, waiter, e);
+                log.error("receive request error:", e);
             }
         }
     }
